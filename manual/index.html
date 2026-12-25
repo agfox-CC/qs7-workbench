@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Alesis QS7 hands-on manual</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"QS7 Sofia";font-weight:400 549;font-display:swap;src:url(fonts/sofia-400.ttf)}@font-face{font-family:"QS7 Sofia";font-weight:550 649;font-display:swap;src:url(fonts/sofia-600.ttf)}@font-face{font-family:"QS7 Sofia";font-weight:650 900;font-display:swap;src:url(fonts/sofia-700.ttf)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#14161a,#eceef2);--mut:light-dark(#50555f,#a9afbb);--line:light-dark(#d3d6dc,#333842);--blue:light-dark(#1d4fb8,#16397f);--link:light-dark(#1d4fb8,#8db4ff);--soft:light-dark(#eef2fb,#1a1f2b);--lcd:#c9e265;--panel:#25272c;--key:#3a3d44}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "QS7 Sofia","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.05;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--link)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.scroll{overflow-x:auto}kbd{font:600 .88em "QS7 Sofia",sans-serif;background:#3a3d44;color:#fff;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-weight:600}.btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:var(--blue);color:#fff;padding-top:clamp(20px,3vw,36px)}#top nav{display:flex;gap:20px;margin-bottom:14px}#top nav a{color:#fff;flex:none}
+.coach{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px 24px;align-items:start;margin:16px 0}
+.coach label{display:block;font-weight:600;margin-bottom:4px}.coach select{width:100%;min-height:44px;font-size:16px;border-radius:6px;border:0;background:#fff;color:#14161a;padding:0 10px}
+#say{font-size:18px;min-height:5.2em;margin:0;max-width:75ch}#say b{display:block;font-size:15px;font-weight:600;opacity:.85}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.acts button{min-height:44px;border-radius:6px;border:1px solid #ffffff80;background:none;color:#fff;padding:0 14px;font-weight:600}.acts .go{background:#fff;color:#14161a;border-color:#fff}
+#dots{display:flex;gap:5px;margin-top:12px}#dots i{height:6px;flex:1;background:#ffffff40;border-radius:3px}#dots i.d{background:var(--lcd)}
+#syn{background:linear-gradient(#303238,#1f2125);color:#eee;border-radius:10px 10px 4px 4px;box-shadow:0 18px 0 -6px #0003,inset 0 1px #ffffff30;padding:16px}
+.face{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.15fr);gap:18px}
+.sl{display:flex;justify-content:space-between;align-items:start}.sl label{display:grid;justify-items:center;font-size:13px;gap:4px}.sl input{writing-mode:vertical-lr;direction:rtl;width:30px;height:128px;accent-color:#7aa7ff}
+#lcd{background:var(--lcd);color:#1d2608;font:22px/1.05 Consolas,ui-monospace,monospace;border-radius:4px;padding:10px 12px;height:128px;box-shadow:inset 0 3px 8px #0006;white-space:pre;overflow:hidden}#lcd div{height:26px;overflow:hidden}
+#syn .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#syn .mid .r{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+#syn button{min-height:44px;background:var(--key);border:0;border-bottom:3px solid #15161a;border-radius:4px;color:#fff;font-size:13px;font-weight:650;padding:2px;line-height:1.1}#syn button:active{border-bottom-width:1px;translate:0 2px}
+#syn button small{display:block;font-size:13px;font-weight:500;color:#9cc0ff;overflow:hidden;text-overflow:clip}#syn button.lit{background:#5d7fc7}#syn button.lit small{color:#fff}
+#syn .hint{outline:3px solid var(--lcd);outline-offset:1px;animation:p 1.1s infinite alternate}@keyframes p{to{outline-color:#c9e26560}}
+.dir .r{grid-template-columns:repeat(6,minmax(0,1fr))!important}.dir .r+.r{margin-top:14px;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#kw{margin-top:14px}#kb{position:relative;min-width:1000px;height:132px;user-select:none;touch-action:pan-x}#zones{position:relative;min-width:1000px;min-height:8px}
+#zones i{display:block;position:relative;height:18px;margin-bottom:3px;border-radius:3px;font:600 13px/18px "QS7 Sofia",sans-serif;padding-left:6px;color:#14161a;white-space:nowrap;overflow:hidden}
+#kb button{position:absolute;top:0;min-height:0;padding:0;border-radius:0 0 4px 4px;touch-action:pan-x}#kb .w{height:130px;background:#f6f6f3;border:1px solid #888;color:#555;font-size:13px;display:flex;align-items:end;justify-content:center;padding-bottom:4px}#kb .b{height:80px;background:#111;border:1px solid #000;z-index:1}#kb .dn{background:#9cc0ff!important}
+.fine{font-size:14px;margin:18px 0 0;opacity:.9;max-width:none}
+@media(max-width:900px){.face{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.dir{grid-column:1/-1}}
+@media(max-width:600px){.coach{grid-template-columns:minmax(0,1fr)}.face{grid-template-columns:minmax(0,1fr)}.mid{order:-1}.dir{order:-1;grid-column:auto}#syn{padding:10px;margin-inline:-8px}#say{font-size:17px}.dir .r{grid-template-columns:repeat(5,minmax(0,1fr))!important}#syn button small{font-size:13px;font-stretch:75%}}
+</style>
+<header class="band" id="top"><div class="in">
+<nav class="scroll" aria-label="Sections"><a href="#top">Practice panel</a><a href="#sounds">Find a sound</a><a href="#manual">Manual</a><a href="#params">Every parameter</a><a href="#fix">Fix it</a></nav>
+<h1>Learn the Alesis QS7 by pressing its buttons</h1>
+<div class="coach"><div><label for="les">Lesson</label><select id="les"></select><div id="dots"></div></div>
+<div><p id="say" aria-live="polite"></p><div class="acts"><button class="go" id="doit">Do this step for me</button><button id="redo">Restart lesson</button><button id="next">Next lesson</button></div></div></div>
+<div id="syn"><div class="face">
+<div class="sl" id="sl"></div>
+<div class="mid"><div id="lcd" role="status" aria-label="Display"></div><div class="r" id="fnb"></div></div>
+<div class="dir" id="dir"></div></div>
+<div class="scroll" id="kw"><div id="zones"></div><div id="kb"></div></div></div>
+<p class="fine">Practice panel, not a photo: button names and what they do follow the Alesis manual, but the layout and display wording are simplified. The keys make a plain stand-in tone, not the QS7's own sounds. Computer keys A to K play too.</p>
+</div></header>
+
+<style>
+.find{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.find input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:0 12px;font-size:16px}.find select{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:16px;padding:0 8px;max-width:100%}
+#plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));border-top:1px solid var(--line);max-height:460px;overflow-y:auto}#plist button{display:grid;grid-template-columns:1fr auto;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 10px 9px 4px;min-height:44px}#plist button:hover{background:var(--soft)}#plist b{font-weight:650}#plist span{color:var(--mut);font-size:14px}#plist span.k{grid-column:1/-1}
+</style>
+<section class="band" id="sounds"><div class="in"><h2>Find any of the 640 factory sounds</h2>
+<p>Every sound has a three-digit address. Pick its bank, press the big button for the tens, then the digit for the ones. Tap a name to load it on the practice panel.</p>
+<div class="find"><input id="q" type="search" placeholder="Search names, like roadz or brass" aria-label="Search presets"><select id="qb" aria-label="Bank"><option value="">All banks</option><option>PRESET1</option><option>PRESET2</option><option>PRESET3</option><option value="USER">USER (factory)</option><option>GenMIDI</option></select><select id="qg" aria-label="Group"></select></div>
+<div id="plist"></div><p class="fine" id="pc"></p>
+<p class="fine">User names are what Alesis shipped. That bank is rewritable, so a used QS7 may hold something else there. GenMIDI follows the General MIDI order instead of the families of ten, with drum kits on channel 10.</p></div></section>
+
+<style>
+#manual{background:var(--soft)}.ch{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:2px solid var(--ink)}.ch h3{font-size:23px;font-stretch:110%}.ch ul,.ch ol{margin:0 0 12px;padding-left:20px;max-width:70ch}.ch li{margin-bottom:6px}.ch .pg{color:var(--mut);font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.flow button{flex:1 1 105px;min-height:64px;border:0;border-radius:6px;background:var(--blue);color:#fff;text-align:left;padding:8px 10px;font-weight:650;font-size:15px;line-height:1.2}.flow small{display:block;font-weight:400;font-size:13px}
+.bars{display:grid;gap:6px;margin-bottom:14px}.bars div{background:var(--blue);color:#fff;padding:6px 10px;border-radius:4px;white-space:nowrap}
+@media(max-width:760px){.ch{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="manual"><div class="in"><h2>The manual, in plain terms</h2><p>Rewritten and condensed from the Alesis QS7/QS8 Reference Manual. Page numbers point to the printed original.</p><div id="chs">
+
+<div class="ch"><div><h3>Hook it up</h3><p class="pg">Manual pages 7 to 11, 21 to 26</p></div><div><ol><li>Turn the amp or mixer down and leave the QS7 off while you plug in.</li><li>Run <b>Main Left and Right</b> to two mixer channels. Use both for the stereo pianos. <b>Aux Left and Right</b> is a second stereo pair you can send chosen sounds to.</li><li>Plug the sustain switch into <b>Sustain</b> before you power up and keep your foot off it. The QS7 checks the pedal's polarity as it starts.</li><li>Power on, push the QS7 <b>Volume</b> slider all the way up, then set level at the mixer. That gives the cleanest signal.</li></ol><ul><li><b>Pedal 1</b> is volume from the factory (controller 7). <b>Pedal 2</b> is controller 4. Both can be reassigned.</li><li><b>MIDI In, Out, Thru</b> work as usual. The <b>serial port</b> is for 1990s computers. With a modern one, use a USB MIDI interface on the MIDI jacks.</li><li><b>Digital Out</b> is Alesis's own optical format for ADAT gear. <b>48 kHz In</b> is clock for the same.</li><li>Two PCMCIA slots, A and B, take sound cards and RAM cards.</li></ul></div></div>
+
+<div class="ch"><div><h3>Banks, programs and mixes</h3><p class="pg">Pages 11 to 18</p></div><div><p>A <b>program</b> is one sound. A <b>mix</b> is up to 16 programs at once, one per MIDI channel, for layers, splits and sequencing.</p><p>There are five banks: User, Preset 1, Preset 2, Preset 3 and GenMIDI. Each holds 128 programs and 100 mixes. Only User can be written to, unless you have a RAM card.</p><p>In mix mode the number buttons choose mixes until you press <kbd>PAGE ▸</kbd>. Then you're on a channel, and the same buttons change that channel's program. Press <kbd>MIX</kbd> to go back to choosing mixes.</p><p>To hear the built-in demo, hold <kbd>MIX</kbd> and press the key marked GLOBAL. <kbd>MIX</kbd> stops it. The keyboard and MIDI Out are off while it plays.</p></div></div>
+
+<div class="ch"><div><h3>How editing works</h3><p class="pg">Pages 30 to 35</p></div><div><p><kbd>EDIT SELECT</kbd> is the door. From a program it switches between Program Edit and Effects Edit. From a mix it goes Mix Edit, Program Edit, Effects Edit, and around again.</p><p>Once inside, the number buttons stop choosing sounds and jump to functions instead. Those jobs are the blue labels. <kbd>PAGE</kbd> moves through a function's settings. <kbd>VALUE</kbd> or slider D changes the one on screen.</p><ul><li>Press both <kbd>VALUE</kbd> buttons together to put a setting back to its default.</li><li><kbd>COMPARE</kbd> plays the stored version. Press it again to return to your edit.</li><li>For Global settings press <kbd>EDIT SELECT</kbd>, then <kbd>BANK ▸</kbd>.</li></ul></div></div>
+
+<div class="ch"><div><h3>What's inside a program</h3><p class="pg">Pages 47 to 81</p></div><div><p>Each program has up to four sounds, and each sound runs through this chain. Tap a block to open it on the panel.</p><div class="flow" id="flow"></div><p>Pick which of the four you're editing with <kbd>00</kbd> to <kbd>30</kbd>. The cost of stacking is polyphony, out of 64 voices:</p><div class="bars"><div style="width:100%">1 sound: 64 notes</div><div style="width:50%">2 sounds: 32 notes</div><div style="width:25%;min-width:132px">4 sounds: 16 notes</div></div><p>Envelopes and LFOs do nothing to pitch or filter until you raise the matching depth on the Pitch or Filter pages. The amp envelope is always connected. If you change an envelope and hear no difference, check depth first.</p><p>A sound can also be set to <b>drum mode</b>, which puts up to 10 drum hits on it, chosen with <kbd>0</kbd> to <kbd>9</kbd>.</p></div></div>
+
+<div class="ch"><div><h3>Effects</h3><p class="pg">Pages 88 to 110</p></div><div><p>Four sends feed one effects patch, and the patch belongs to the program. A <b>configuration</b> decides which effects exist. Changing it resets every effect setting.</p><ul><li><b>1:</b> one reverb, with pitch effects and delays. The general-purpose choice.</li><li><b>2:</b> two reverbs.</li><li><b>3:</b> rotary speaker (Alesis spells it Lezlie) and reverb. Good for organs.</li><li><b>4:</b> reverb plus EQ on the main outputs.</li><li><b>5:</b> overdrive and rotary speaker, with EQ.</li></ul><p><b>In a mix there is only one effects patch.</b> It comes from the program on the effect channel (Mix Edit, <kbd>80</kbd>, page 2). That's why a sound can seem dry or different in a mix. Turning off FX PRG CHNGE on page 1 stops program changes from swapping the effects.</p></div></div>
+
+<div class="ch"><div><h3>Storing without losing work</h3><p class="pg">Pages 35 to 40, 121 to 124</p></div><div><p>An asterisk by the number means unsaved changes. Choosing another sound throws them away.</p><p><kbd>STORE</kbd>, choose a User number, <kbd>STORE</kbd>. Any unrelated button cancels. It overwrites what was there without a warning.</p><p><b>Storing a mix does not store the programs in it.</b> A mix only remembers bank and program numbers. If you edited a program inside the mix, store that program first, point the channel at its new number, then store the mix.</p><p>Inside Store, <kbd>PAGE ▸</kbd> goes further:</p><ul><li><b>1</b> Store the program or mix.</li><li><b>2</b> Copy one sound, or the effects, to another program.</li><li><b>3</b> Send the whole User bank and Global settings out of MIDI. This is your backup.</li><li><b>4, 5</b> Send one program or one mix.</li><li><b>6, 7</b> Save the User bank to a card, or load one. Loading replaces your User bank.</li></ul></div></div>
+
+<div class="ch"><div><h3>As a MIDI controller</h3><p class="pg">Pages 43 to 46, 113 to 117</p></div><div><ul><li>Each mix channel can send MIDI, play the internal sound, or both. Turn Enable off (Mix Edit <kbd>60</kbd> page 1) and MIDI Out on (<kbd>90</kbd> page 2) to drive outside gear only.</li><li>Global page 6, Keyboard Mode, has Normal, Ch Solo and Out 1 to 16. The Out settings act like local off, sending keys to one channel without playing the QS7. Use one of those with a computer or sequencer that echoes notes back.</li><li>Sliders A to D send any controller you assign on Global pages 8 to 11.</li></ul></div></div>
+</div></div></section>
+
+<style>
+#tabs{display:flex;flex-wrap:wrap;gap:8px}.fg{border-top:2px solid var(--ink);padding:16px 0 22px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 32px}.fg dl{margin:0;display:grid}.fg dl div{display:grid;grid-template-columns:30px minmax(0,190px) minmax(0,180px) minmax(0,1fr) 72px;gap:4px 14px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}.fg dt{font-weight:650}.fg dd{margin:0}.fg .n,.fg .rg{color:var(--mut);font-size:15px}.fg dl button{min-height:44px;border:0;background:none;color:var(--link);font-weight:600;text-decoration:underline;padding:0}
+@media(max-width:900px){.fg{grid-template-columns:minmax(0,1fr)}.fg dl div{grid-template-columns:26px minmax(0,1fr) 60px}.fg .rg,.fg .h{grid-column:2/-1}.fg dl button{grid-column:3;grid-row:1}}
+</style>
+<section class="band" id="params"><div class="in"><h2>Every parameter and where it lives</h2><p>Page numbers here are the pages you step through on the QS7's display. Show jumps the practice panel straight to that setting.</p>
+<div class="find"><div id="tabs"></div><input id="pq" type="search" placeholder="Search settings, like release or pan" aria-label="Search parameters"></div><div id="ptab"></div></div></section>
+
+<style>
+#fix{background:var(--blue);color:#fff}#fix a{color:#fff}.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}.fx div{border-top:1px solid #ffffff70;padding:16px 0}.fx p{margin:0}.src{border-top:2px solid #fff;margin-top:16px;padding-top:20px}
+</style>
+<section class="band" id="fix"><div class="in"><h2>Fix it</h2><div class="fx">
+<div><h3>No sound from the keys</h3><p>Check Volume and the cables, then Global page 6. Keyboard Mode must be Normal. In a mix, also check the channel's Enable, Keyboard and Range settings.</p></div>
+<div><h3>Notes hang forever</h3><p>The sustain pedal was plugged in or pressed after power-on, so it reads backwards. Switch off, take your foot off, switch on.</p></div>
+<div><h3>Every note is full volume</h3><p>Global page 3, Keyboard Curve, is set to Maximum. That sends velocity 127 for everything.</p></div>
+<div><h3>Out of tune or wrong key</h3><p>Look at Global page 1 (Master Pitch), page 2 (Master Tune) and page 5 (Keyboard Transpose). All three should read 0.</p></div>
+<div><h3>Mix ignores incoming MIDI</h3><p>Turn MIDI In on for that channel (Mix Edit, <kbd>90</kbd>, page 1) and check Keyboard Mode is Normal.</p></div>
+<div><h3>A setting change does nothing</h3><p>Check you're on the right one of the four sounds, that it's enabled, and that the matching depth isn't 0.</p></div>
+<div><h3>Acting strange all over</h3><p>Pull the MIDI In cable, set the mod wheel fully down, switch off, then hold <kbd>0</kbd> and <kbd>3</kbd> while switching on. This resets Global and edit buffers only. Stored sounds stay.</p></div>
+<div><h3>Which software is it running?</h3><p>Press <kbd>PROGRAM</kbd> and <kbd>00</kbd> together. The version shows briefly.</p></div>
+<div><h3>Display is dark</h3><p>No power. Check the cord and outlet. There is nothing inside the manual considers user-serviceable.</p></div></div>
+<div class="src"><h3>The original manual</h3><p>For exact wording, diagrams and the MIDI implementation chart: <a href="http://pdf.textfiles.com/manuals/STARINMANUALS/Alesis/Manuals/QS7,%20QS8.pdf">QS7/QS8 Reference Manual, PDF</a>, <a href="https://archive.org/stream/AlesisQS7QS8Manual/Alesis%20QS7%20QS8%20Manual_djvu.txt">searchable text at archive.org</a>, and the <a href="https://qsrdrums.com/webhelp-responsive/References/QS7-QS8-Program-Chart.pdf">QS7/QS8 program chart, PDF</a>.</p><p>This is an unofficial guide for the original QS7. The QS7.1 is a later model with a different panel and its own manual. Sound names come from the QS7/QS8 program chart.</p></div></div></section>
+
+<script src="data.js"></script><script src="app.js"></script></body></html>

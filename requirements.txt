@@ -1,0 +1,4 @@
+# Python 3.12 on Windows. python-rtmidi has no prebuilt files for newer versions.
+mido==1.3.3
+python-rtmidi==1.5.8
+PySide6-Essentials==6.12.1  # the Workbench window

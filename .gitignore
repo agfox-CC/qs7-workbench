@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# What the installer and the program write: your sounds, projects, backups and settings
+/library/
+/projects/
+/practice/
+/backups/
+/logs/
+/reports/
+/catalog/
+/config.json
+/SIMULATED-config.json
+/workbench.json
+/.workbench.lock
+/parts/
+/install-log.txt
+*.new
+*.bak
+*.part
+*.lnk

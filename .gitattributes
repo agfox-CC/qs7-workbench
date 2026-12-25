@@ -1,0 +1,10 @@
+* text=auto
+# not in the zip of everything that GitHub makes: the license beside them is not for the recordings
+/docs/sounds export-ignore
+*.bat -text
+*.png binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.woff2 binary
+*.mp3 binary

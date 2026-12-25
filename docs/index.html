@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QS7 Workbench: your whole Alesis QS7 on one screen</title>
+<meta name="description" content="A free Windows program for the Alesis QS7. Drag sounds onto the keys, mix them, change them. Try a working piece of it in your browser.">
+<meta name="theme-color" content="#17191f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QS7 Workbench: your whole Alesis QS7 on one screen">
+<meta property="og:description" content="A free Windows program for the Alesis QS7. Try a working piece of it in your browser.">
+<meta property="og:url" content="https://agfox-cc.github.io/qs7-workbench/">
+<meta property="og:image" content="https://agfox-cc.github.io/qs7-workbench/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The key map of QS7 Workbench: sounds lying on the 76 keys of a QS7">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/sofia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+</head>
+<body id="top">
+<a class="skip" href="#demo">Go to the demo</a>
+<header class="top">
+  <a class="name" href="#top">QS7 Workbench</a>
+  <nav aria-label="On this page"><a class="tab" href="#demo">Demo</a><a class="tab" href="#pages">Five pages</a><a class="tab" href="#sounds">All the sounds</a><a class="tab" href="#get">Get it</a></nav>
+  <div class="hardware"><p><span class="lamp" id="lamp"></span>Demo</p><div class="display" id="lcd"></div></div>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Your whole QS7 on one screen.</h1>
+  <div class="say">
+    <p class="lead">QS7 Workbench is a free Windows program for the Alesis QS7. Below is a working piece of it. Move the sounds, then play the keys: you hear a real QS7.</p>
+    <p class="go"><a class="btn first" href="#get">Get it free</a><a class="btn" href="#pages">See all five pages</a></p>
+  </div>
+</section>
+
+<section class="demo" id="demo" aria-label="Demo: put sounds on the keys">
+  <div class="stage">
+    <div class="head"><h2>Put sounds where you play them</h2>
+      <div class="acts"><button class="btn" id="song" type="button" aria-pressed="false">Play it for me</button><button class="btn" id="undo" type="button" disabled>Undo</button><button class="btn" id="over" type="button" disabled>Start over</button></div></div>
+    <div class="map" id="map"><div class="well zone" id="zone"></div><div class="keys" id="keys" role="application" aria-label="76 keys, E0 to G6. Click them, or play with the letters of your computer keyboard."></div><div class="names" id="names" aria-hidden="true"></div></div>
+    <div class="near"><button class="btn" id="lower" type="button">Lower</button><div class="keys" id="near" aria-hidden="true"></div><button class="btn" id="higher" type="button">Higher</button></div>
+    <form class="part" id="part" autocomplete="off" aria-label="The sound you picked">
+      <h3 id="who"></h3>
+      <div class="set"><label for="volume">Volume</label><output id="volume-now" for="volume"></output><button class="chip" type="button" id="volume-was" hidden></button><span class="slider"><input type="range" id="volume" min="0" max="99"></span></div>
+      <div class="set"><label for="pan">Pan</label><output id="pan-now" for="pan"></output><button class="chip" type="button" id="pan-was" hidden></button><span class="slider middle"><input type="range" id="pan" min="-3" max="3"></span></div>
+      <div class="set"><label for="low">Keys</label><button class="chip" type="button" id="keys-was" hidden></button><div><select class="num" id="low" aria-label="Lowest key"></select><span>to</span><select class="num" id="high" aria-label="Highest key"></select></div></div>
+      <button class="btn" type="button" id="out">Take it out</button>
+    </form>
+    <p class="hint" id="hint"><span class="wide">Play with the mouse or the letters. Drag a sound to move it, or its end to change its keys.</span><span class="narrow">Tap the large keys to play. Drag a sound to move it, or its end to change its keys.</span> <span class="amber">Amber</span> marks what you changed; <span class="wide">click</span><span class="narrow">tap</span> it to put it back.</p>
+    <p class="trouble" id="trouble" role="alert" hidden></p>
+  </div>
+  <div class="tray"><h2><span class="wide">Drag a sound in</span><span class="narrow">Tap a sound to add it</span></h2><ul id="tray"></ul><p id="room"></p></div>
+</section>
+
+<section class="pages" id="pages">
+  <div class="glass"><div id="glass"></div><p>What the QS7 shows you of a mix</p></div>
+  <div class="talk"><h2>The keyboard gives you two lines. This is the same mix.</h2>
+  <p class="lead">Everything you move is sent to the QS7 at once and read back, so the screen shows what the keyboard really holds.</p></div>
+  <div class="viewer">
+    <div class="tabs" role="tablist" aria-label="Pages of the program">
+      <button role="tab" type="button" data-page="key-map" aria-selected="true"><b>Key map</b><span>Up to 16 sounds on the keys, split or layered by dragging.</span></button>
+      <button role="tab" type="button" data-page="mixer"><b>Mixer</b><span>Volume, pan, effect send and Solo for every part, on faders.</span></button>
+      <button role="tab" type="button" data-page="sound"><b>Sound</b><span>Open one sound: four layers, filter, envelopes, wobble and modulation.</span></button>
+      <button role="tab" type="button" data-page="library"><b>Library</b><span>All 640 sounds. Search, star, click one and your QS7 plays it.</span></button>
+      <button role="tab" type="button" data-page="backup"><b>Backup</b><span>Your stored sounds, copied to a file. Putting them back is not built yet.</span></button>
+    </div>
+    <a class="shot" id="shot" role="tabpanel" href="img/key-map.webp" ><picture><source id="crop" media="(max-width:760px)" srcset="img/key-map-phone.webp"><img id="picture" src="img/key-map.webp" srcset="img/key-map-small.webp 960w,img/key-map.webp 1920w" sizes="(max-width:760px) 94vw, 64vw" width="1920" height="1080" alt="Key map page: eight sounds of a project, three of them lying on the 76 keys" loading="lazy"></picture><span><span class="wide">Click</span><span class="narrow">Tap</span> the picture to see the whole page large</span></a>
+  </div>
+</section>
+
+<section class="sounds" id="sounds">
+  <div><h2 id="count"></h2><p class="lead">Each shape is one held note, recorded from a real QS7: how loud it is from the moment the key goes down. Pick a group to see everything that swells, stays, or dies away.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Groups"></div>
+  <p class="picked" id="picked" aria-live="polite"></p>
+  <div class="well wall" id="wall"></div>
+  <button class="btn" id="more" type="button">Show them all</button>
+</section>
+
+<section class="get" id="get">
+  <div class="how"><h2>Get it</h2>
+    <ol>
+      <li><b>Download the zip and unpack it.</b> Right-click the zip, choose Properties, tick Unblock if it is there, and press OK. Right-click it again and choose Extract All. Put the folder where it can stay: your projects are kept in it.</li>
+      <li><b>Double-click Install.bat.</b> If a window says &ldquo;Windows protected your PC&rdquo;, click More info, then Run anyway: no company has signed the file. It puts an icon on your desktop. If Python 3.12 is missing, it helps you get it.</li>
+      <li><b>Connect MIDI In and MIDI Out, then start it.</b> The first time, it reads the 512 preset sounds out of your own QS7. That takes a few minutes.</li>
+    </ol>
+    <p class="narrow later">It installs on a Windows PC, not on a phone.</p>
+    <p class="go"><button class="btn first narrow" id="send" type="button">Send this page to my computer</button><a class="btn first" href="https://github.com/agfox-CC/qs7-workbench/releases/latest/download/QS7-Workbench.zip">Download for Windows</a><a class="btn" href="https://github.com/agfox-CC/qs7-workbench">Look at the code on GitHub</a></p>
+    <p class="soft">No QS7 at hand? You can also look around with a simulated one. It makes no sound.</p>
+  </div>
+  <dl class="panel facts">
+    <div><dt>Is my QS7 safe?</dt><dd>A project is a file on your computer. The QS7 only gets it in its temporary memory, and the program refuses to send any command that overwrites a stored sound or mix. While it reads the presets the first time, it changes one setting, MIDI Program Select, and puts it back when it is done.</dd></div>
+    <div><dt>What do I need?</dt><dd>An Alesis QS7, a USB MIDI adapter with both plugs connected, and a PC with Windows 10 or 11, 64-bit, with internet for the installation and about 500 MB free.</dd></div>
+    <div><dt>Where was it tried?</dt><dd>On one original QS7 with Windows 11. The QS6, QS8, QSR, QS7.1 and QS8.1 have not been tried. If you have one, please say how it went.</dd></div>
+    <div><dt>What can it not do yet?</dt><dd>Change effects, change the inside of drum kits, read sound cards, or put a backup back into the QS7. There is no Mac version yet.</dd></div>
+    <div><dt>What does it cost?</dt><dd>Nothing. The code is open, under the MIT license.</dd></div>
+  </dl>
+</section>
+</main>
+<footer><p>Made by a QS7 owner. Not made by or connected with Alesis. Alesis and QS7 are names of their owner.</p><p><a href="https://github.com/agfox-CC/qs7-workbench/issues">Say what went wrong, or what is missing</a></p></footer>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
